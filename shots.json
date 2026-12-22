@@ -1,0 +1,22 @@
+{
+  "seed": 69381,
+  "tickRate": 60,
+  "start": "Hold W on the grid. Tick zero is the green light.",
+  "controls": [
+    { "keys": ["KeyW"], "down": 0, "up": 4900 },
+    { "keys": ["KeyA", "ShiftLeft"], "down": 177, "up": 227 },
+    { "keys": ["KeyA", "ShiftLeft"], "down": 338, "up": 414 },
+    { "keys": ["KeyA", "ShiftLeft"], "down": 645, "up": 690 },
+    { "keys": ["KeyA", "ShiftLeft"], "down": 1642, "up": 1674 },
+    { "keys": ["KeyE"], "down": 1975, "up": 1976 },
+    { "keys": ["KeyA", "ShiftLeft"], "down": 2956, "up": 2995 },
+    { "keys": ["KeyA", "ShiftLeft"], "down": 3377, "up": 3423 },
+    { "keys": ["KeyA", "ShiftLeft"], "down": 4276, "up": 4311 },
+    { "keys": ["KeyA", "ShiftLeft"], "down": 4650, "up": 4686 }
+  ],
+  "photos": [
+    { "file": "2-grid.jpg", "tick": 38, "photographedTick": 39 },
+    { "file": "1-swing.jpg", "tick": 2091, "photographedTick": 2092 },
+    { "file": "3-finish.jpg", "when": "All six finish times are posted", "photographedTick": 5336 }
+  ]
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#163c40">
+  <title>Lotuslash</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./race.css">
+</head>
+<body>
+  <canvas id="pond" aria-label="Lotuslash kart race"></canvas>
+  <main id="hud">
+    <section class="timing"><div id="rank">5<small>/6</small></div><b id="gain"></b><span id="lap">LAP 1/3</span><time id="clock">0:00.000</time></section>
+    <section class="inventory"><span class="insect" aria-hidden="true"><i></i></span><b>Firefly</b><span id="stock">EMPTY</span></section>
+    <div id="notice" role="status"></div>
+    <div id="lights" hidden></div>
+    <section class="drift"><strong id="motion">DRIFT</strong><div class="meter"><i></i></div></section>
+    <div id="actions"><button id="sting" hidden><kbd>SPACE</kbd> Sting</button><button id="swing" hidden><kbd>E</kbd> Swing</button></div>
+    <div id="instructions"><b>W</b> Throttle · <b>S</b> Brake · <b>A D</b> Steer · <b>Shift</b> Drift <span>· <b>Esc</b> Pause · <b>M</b> Sound</span></div>
+    <button id="race"><kbd>W</kbd> Race</button>
+    <div id="pause" hidden><section><h2>Paused</h2><button id="resume"><kbd>ESC</kbd> Resume</button><button id="restart">Restart race</button></section></div>
+    <aside id="results" hidden><header><span class="flag"></span><strong>PHOTO FINISH</strong></header><h1 id="place"></h1><div class="finish-time"><span>LAP 3/3</span><time id="total"></time></div><ol id="board"></ol><button id="again"><kbd>ENTER</kbd> Race Again</button></aside>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
