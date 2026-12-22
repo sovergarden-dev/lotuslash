@@ -38,7 +38,7 @@ export function followRaceCamera(camera) {
       fov=55;
       camera.setViewOffset(1280,800,219,0,1280,800);
     } else camera.clearViewOffset();
-    const blend=initialized ? 1-Math.exp(-dt*(kart.swing?24:race.mode==='finish'?13:9)) : 1;
+    const blend=initialized && race.mode!=='finish' ? 1-Math.exp(-dt*(kart.swing?24:9)) : 1;
     eye.lerp(desired,blend);at.lerp(focus,blend);initialized=true;
     camera.position.copy(eye);camera.lookAt(at);camera.fov=fov;camera.updateProjectionMatrix();
   };

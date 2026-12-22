@@ -1,5 +1,5 @@
 import { GATES, LENGTH, mix } from './track.js';
-import { announce, newRace, STEP } from './state.js';
+import { announce, NEUTRAL, newRace, STEP } from './state.js';
 import { driveKart, tradePaint } from './driving.js';
 import { readAhead } from './rivals.js';
 import { collectAndResolve, releaseSting, stockFireflies } from './fireflies.js';
@@ -63,7 +63,7 @@ export function advanceRace(race, input) {
   if (race.podium.length === 6) return;
   const decisions = race.racers.map(kart => kart === race.player ? input : readAhead(race, kart));
   for (const kart of race.racers) {
-    if (kart.finish !== null) { kart.prevS = kart.s; kart.prevLane = kart.lane; continue; }
+    if (kart.finish !== null) { driveKart(race, kart, NEUTRAL); continue; }
     const move = decisions[kart.id];
     if (move.swing) latchLotus(race, kart);
     if (move.sting) releaseSting(race, kart);
