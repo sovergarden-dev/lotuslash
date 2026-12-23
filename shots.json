@@ -15,7 +15,7 @@
     { "keys": ["KeyA", "ShiftLeft"], "down": 4650, "up": 4686 }
   ],
   "photos": [
-    { "file": "2-grid.jpg", "tick": 38, "photographedTick": 39 },
+    { "file": "2-grid.jpg", "tick": 38, "photographedTick": 40 },
     { "file": "1-swing.jpg", "tick": 2091, "photographedTick": 2092 },
     { "file": "3-finish.jpg", "when": "All six finish times are posted", "photographedTick": 5336 }
   ]

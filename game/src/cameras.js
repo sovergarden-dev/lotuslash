@@ -32,9 +32,16 @@ export function followRaceCamera(camera) {
       desired.lerp(sideEye,blend);focus.lerp(sideTarget,blend);fov=T.MathUtils.lerp(fov,62,blend);
     }
     if(race.mode === 'finish') {
-      const stripe=sampleRoad(0);
-      desired.set(stripe.x-7.4,stripe.y+2.1,stripe.z+3.8);
-      focus.set(stripe.x+0.2,stripe.y+0.95,stripe.z-1.8);
+      let neighbor=null,nearest=10;
+      for(const other of race.photo){const gap=Math.abs(other.s-kart.s);if(other.id!==kart.id&&gap<nearest){neighbor=other;nearest=gap;}}
+      const center=base.clone();let span=0,midLane=kart.lane;
+      if(neighbor){
+        const near=sampleRoad(neighbor.s-1.48,neighbor.lane),point=new T.Vector3(near.x,near.y,near.z);
+        span=base.distanceTo(point);center.lerp(point,0.43);midLane=T.MathUtils.lerp(kart.lane,neighbor.lane,0.43);
+      }
+      const viewingSide=midLane>1 ? -1 : 1;
+      desired.copy(center).addScaledVector(right,viewingSide*(8.2+0.32*span)).addScaledVector(dir,5.6+0.19*span);desired.y+=2.55;
+      focus.copy(center).addScaledVector(dir,0.45);focus.y+=1.02;
       fov=55;
       camera.setViewOffset(1280,800,219,0,1280,800);
     } else camera.clearViewOffset();
